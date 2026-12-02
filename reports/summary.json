@@ -1,0 +1,853 @@
+{
+  "project": "电商订单与库存管理系统自动化测试",
+  "generated_at": "2026-12-02 07:49:59 UTC",
+  "bug_mode": "NONE",
+  "total": 70,
+  "passed": 70,
+  "failed": 0,
+  "skipped": 0,
+  "pass_rate": 100.0,
+  "duration_sec": 18.48,
+  "cases": [
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_001_register_new_buyer_success",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_001_register_new_buyer_success",
+      "description": "TC-AUTH-001: 合法用户名与密码注册新买家成功。",
+      "markers": [
+        "smoke"
+      ],
+      "outcome": "passed",
+      "duration_ms": 55.63,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_002_to_005_register_invalid_inputs[TC-AUTH-002]",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_002_to_005_register_invalid_inputs[TC-AUTH-002]",
+      "description": "TC-AUTH-002~005: 注册参数边界与重复用户名校验。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 15.43,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_002_to_005_register_invalid_inputs[TC-AUTH-003]",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_002_to_005_register_invalid_inputs[TC-AUTH-003]",
+      "description": "TC-AUTH-002~005: 注册参数边界与重复用户名校验。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 22.33,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_002_to_005_register_invalid_inputs[TC-AUTH-004]",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_002_to_005_register_invalid_inputs[TC-AUTH-004]",
+      "description": "TC-AUTH-002~005: 注册参数边界与重复用户名校验。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 4.09,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_002_to_005_register_invalid_inputs[TC-AUTH-005]",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_002_to_005_register_invalid_inputs[TC-AUTH-005]",
+      "description": "TC-AUTH-002~005: 注册参数边界与重复用户名校验。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 52.1,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_006_login_success_and_fetch_profile",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_006_login_success_and_fetch_profile",
+      "description": "TC-AUTH-006: 正确凭据登录返回 Bearer Token 且可读取当前用户信息。",
+      "markers": [
+        "smoke"
+      ],
+      "outcome": "passed",
+      "duration_ms": 58.04,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_007_to_008_login_invalid_credentials[TC-AUTH-007]",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_007_to_008_login_invalid_credentials[TC-AUTH-007]",
+      "description": "TC-AUTH-007~008: 错误密码与不存在用户名登录被拒绝。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 52.33,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_007_to_008_login_invalid_credentials[TC-AUTH-008]",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_007_to_008_login_invalid_credentials[TC-AUTH-008]",
+      "description": "TC-AUTH-007~008: 错误密码与不存在用户名登录被拒绝。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 9.17,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_009_me_without_token_returns_401",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_009_me_without_token_returns_401",
+      "description": "TC-AUTH-009: 未携带 Token 访问受保护接口返回 401。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 3.36,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_010_me_with_tampered_token_returns_401",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_010_me_with_tampered_token_returns_401",
+      "description": "TC-AUTH-010: 携带篡改签名 Token 访问接口返回 401。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 3.68,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_011_register_then_login_immediately",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_011_register_then_login_immediately",
+      "description": "TC-AUTH-011: 新注册用户立即可用该密码登录成功。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 106.71,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_01_auth.py::test_auth_012_health_endpoint",
+      "module": "tests/test_01_auth.py",
+      "name": "test_auth_012_health_endpoint",
+      "description": "TC-AUTH-012: 健康检查接口正常返回服务状态。",
+      "markers": [
+        "smoke"
+      ],
+      "outcome": "passed",
+      "duration_ms": 3.22,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_prod_001_list_all_products",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_prod_001_list_all_products",
+      "description": "TC-PROD-001: 查询商品列表默认返回预置 4 个商品。",
+      "markers": [
+        "smoke"
+      ],
+      "outcome": "passed",
+      "duration_ms": 11.22,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_prod_002_filter_products_by_status_and_keyword",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_prod_002_filter_products_by_status_and_keyword",
+      "description": "TC-PROD-002: 按在售状态与关键词过滤商品准确。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 39.93,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_prod_003_get_product_detail_and_not_found",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_prod_003_get_product_detail_and_not_found",
+      "description": "TC-PROD-003: 查询存在的商品返回 200，不存在商品返回 404。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 33.14,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_prod_004_buyer_cannot_create_product_or_adjust_stock",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_prod_004_buyer_cannot_create_product_or_adjust_stock",
+      "description": "TC-PROD-004: 普通买家调用管理员新建商品及改库存接口返回 403。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 15.7,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_prod_005_admin_create_product_and_duplicate_sku",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_prod_005_admin_create_product_and_duplicate_sku",
+      "description": "TC-PROD-005: 管理员新建商品成功，重复 SKU 返回 409。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 25.74,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_prod_006_admin_adjust_stock_success_and_negative_guard",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_prod_006_admin_adjust_stock_success_and_negative_guard",
+      "description": "TC-PROD-006: 管理员加减库存成功，扣减至负库存返回 400。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 26.33,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_prod_007_pagination_bounds",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_prod_007_pagination_bounds",
+      "description": "TC-PROD-007: 分页参数按 page 和 page_size 正确切片。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 15.58,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_cart_001_add_and_accumulate_quantity",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_cart_001_add_and_accumulate_quantity",
+      "description": "TC-CART-001: 同商品多次加购数量累加且小计/总价计算精确。",
+      "markers": [
+        "smoke"
+      ],
+      "outcome": "passed",
+      "duration_ms": 28.12,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_cart_002_accumulate_over_stock_rejected",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_cart_002_accumulate_over_stock_rejected",
+      "description": "TC-CART-002: 累加加购超过可用库存时应被拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 24.11,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_cart_003_to_007_add_invalid_inputs[TC-CART-003]",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_cart_003_to_007_add_invalid_inputs[TC-CART-003]",
+      "description": "TC-CART-003~007: 加购数量 <=0、不存在、下架、超库存边界拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 6.56,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_cart_003_to_007_add_invalid_inputs[TC-CART-004]",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_cart_003_to_007_add_invalid_inputs[TC-CART-004]",
+      "description": "TC-CART-003~007: 加购数量 <=0、不存在、下架、超库存边界拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 6.55,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_cart_003_to_007_add_invalid_inputs[TC-CART-005]",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_cart_003_to_007_add_invalid_inputs[TC-CART-005]",
+      "description": "TC-CART-003~007: 加购数量 <=0、不存在、下架、超库存边界拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 9.57,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_cart_003_to_007_add_invalid_inputs[TC-CART-006]",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_cart_003_to_007_add_invalid_inputs[TC-CART-006]",
+      "description": "TC-CART-003~007: 加购数量 <=0、不存在、下架、超库存边界拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 9.43,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_cart_003_to_007_add_invalid_inputs[TC-CART-007]",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_cart_003_to_007_add_invalid_inputs[TC-CART-007]",
+      "description": "TC-CART-003~007: 加购数量 <=0、不存在、下架、超库存边界拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 9.35,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_cart_008_update_and_delete_cart_item",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_cart_008_update_and_delete_cart_item",
+      "description": "TC-CART-008: 修改购物车商品数量与删除条目正常生效。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 41.37,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_cart_009_update_missing_or_zero_quantity_rejected",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_cart_009_update_missing_or_zero_quantity_rejected",
+      "description": "TC-CART-009: 修改不存在条目返回 404，修改数量 <=0 返回 400。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 29.77,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_cart_010_delete_missing_cart_item_returns_404",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_cart_010_delete_missing_cart_item_returns_404",
+      "description": "TC-CART-010: 删除购物车不存在的商品返回 404。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 9.32,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_02_products_and_cart.py::test_cart_011_cart_isolated_between_users",
+      "module": "tests/test_02_products_and_cart.py",
+      "name": "test_cart_011_cart_isolated_between_users",
+      "description": "TC-CART-011: 不同用户的购物车数据相互隔离。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 24.41,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_001_cart_checkout_clears_cart_and_deducts_stock",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_001_cart_checkout_clears_cart_and_deducts_stock",
+      "description": "TC-ORD-001: 从购物车下单成功，扣减库存并清空购物车。",
+      "markers": [
+        "smoke"
+      ],
+      "outcome": "passed",
+      "duration_ms": 69.44,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_002_direct_order_pay_and_refund_full_lifecycle",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_002_direct_order_pay_and_refund_full_lifecycle",
+      "description": "TC-ORD-002: 直接下单 -> 支付 -> 退款全链路状态与库存校验。",
+      "markers": [
+        "smoke"
+      ],
+      "outcome": "passed",
+      "duration_ms": 58.35,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_003_direct_order_merges_duplicate_product_lines",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_003_direct_order_merges_duplicate_product_lines",
+      "description": "TC-ORD-003: 请求体含重复商品 ID 时正确合并数量并校验总库存。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 27.03,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-004]",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-004]",
+      "description": "TC-ORD-004~009: 下单空列表、0/负数量、下架商品、超库存及不存在商品拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 9.99,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-005]",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-005]",
+      "description": "TC-ORD-004~009: 下单空列表、0/负数量、下架商品、超库存及不存在商品拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 9.9,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-006]",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-006]",
+      "description": "TC-ORD-004~009: 下单空列表、0/负数量、下架商品、超库存及不存在商品拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 9.47,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-007]",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-007]",
+      "description": "TC-ORD-004~009: 下单空列表、0/负数量、下架商品、超库存及不存在商品拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 9.71,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-008]",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-008]",
+      "description": "TC-ORD-004~009: 下单空列表、0/负数量、下架商品、超库存及不存在商品拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 10.64,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-009]",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_004_to_009_create_order_invalid_inputs[TC-ORD-009]",
+      "description": "TC-ORD-004~009: 下单空列表、0/负数量、下架商品、超库存及不存在商品拦截。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 9.97,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_010_empty_cart_checkout_rejected",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_010_empty_cart_checkout_rejected",
+      "description": "TC-ORD-010: 空购物车直接结算下单返回 400。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 10.17,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_011_cancel_pending_order_restores_stock_and_logs",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_011_cancel_pending_order_restores_stock_and_logs",
+      "description": "TC-ORD-011: 取消待支付订单后状态变为 CANCELLED，库存与流水均正确回滚。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 47.21,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_012_pay_wrong_amount_rejected",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_012_pay_wrong_amount_rejected",
+      "description": "TC-ORD-012: 支付金额小于或大于应付金额时返回 400 且订单保持 PENDING。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 43.25,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_013_repeat_pay_rejected",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_013_repeat_pay_rejected",
+      "description": "TC-ORD-013: 已支付订单重复支付返回 409。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 39.7,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_014_cancel_paid_or_already_cancelled_order_rejected",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_014_cancel_paid_or_already_cancelled_order_rejected",
+      "description": "TC-ORD-014: 已支付或已取消订单不可再次取消。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 79.14,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_015_refund_pending_or_cancelled_or_already_refunded_rejected",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_015_refund_pending_or_cancelled_or_already_refunded_rejected",
+      "description": "TC-ORD-015: 待支付、已取消、已退款订单再次退款均返回 409。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 99.39,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_016_list_orders_filtered_by_status",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_016_list_orders_filtered_by_status",
+      "description": "TC-ORD-016: 按订单状态筛选个人订单列表准确。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 62.21,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_017_get_nonexistent_order_returns_404",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_017_get_nonexistent_order_returns_404",
+      "description": "TC-ORD-017: 查询不存在订单返回 404。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 9.8,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_018_order_rollback_atomicity_when_second_item_insufficient",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_018_order_rollback_atomicity_when_second_item_insufficient",
+      "description": "TC-ORD-018: 多商品下单时若第二件库存不足，整单回滚且第一件库存不扣减。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 29.83,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_04_security_and_idempotency.py::test_sec_001_bob_cannot_read_alice_order",
+      "module": "tests/test_04_security_and_idempotency.py",
+      "name": "test_sec_001_bob_cannot_read_alice_order",
+      "description": "TC-SEC-001: 买家 bob 越权查看 alice 订单详情返回 403。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 24.49,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_04_security_and_idempotency.py::test_sec_002_bob_cannot_pay_alice_order",
+      "module": "tests/test_04_security_and_idempotency.py",
+      "name": "test_sec_002_bob_cannot_pay_alice_order",
+      "description": "TC-SEC-002: 买家 bob 越权支付 alice 订单返回 403。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 34.57,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_04_security_and_idempotency.py::test_sec_003_bob_cannot_cancel_alice_order",
+      "module": "tests/test_04_security_and_idempotency.py",
+      "name": "test_sec_003_bob_cannot_cancel_alice_order",
+      "description": "TC-SEC-003: 买家 bob 越权取消 alice 订单返回 403。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 32.12,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_04_security_and_idempotency.py::test_sec_004_bob_cannot_refund_alice_order",
+      "module": "tests/test_04_security_and_idempotency.py",
+      "name": "test_sec_004_bob_cannot_refund_alice_order",
+      "description": "TC-SEC-004: 买家 bob 越权退款 alice 已支付订单返回 403。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 47.76,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_04_security_and_idempotency.py::test_sec_005_admin_can_inspect_buyer_order",
+      "module": "tests/test_04_security_and_idempotency.py",
+      "name": "test_sec_005_admin_can_inspect_buyer_order",
+      "description": "TC-SEC-005: 管理员账号可合法查阅任意买家订单详情。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 24.54,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_04_security_and_idempotency.py::test_sec_006_anonymous_cannot_access_cart_or_orders",
+      "module": "tests/test_04_security_and_idempotency.py",
+      "name": "test_sec_006_anonymous_cannot_access_cart_or_orders",
+      "description": "TC-SEC-006: 未登录匿名请求访问购物车或订单接口返回 401。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 6.56,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_04_security_and_idempotency.py::test_sec_007_idempotency_key_prevents_duplicate_order_and_deduction",
+      "module": "tests/test_04_security_and_idempotency.py",
+      "name": "test_sec_007_idempotency_key_prevents_duplicate_order_and_deduction",
+      "description": "TC-SEC-007: 相同用户携带相同 Idempotency-Key 重试下单只扣一次库存且返回同一订单。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 39.57,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_04_security_and_idempotency.py::test_sec_008_same_idempotency_key_isolated_across_different_users",
+      "module": "tests/test_04_security_and_idempotency.py",
+      "name": "test_sec_008_same_idempotency_key_isolated_across_different_users",
+      "description": "TC-SEC-008: 不同用户使用相同的 Idempotency-Key 互不冲突。",
+      "markers": [
+        "security"
+      ],
+      "outcome": "passed",
+      "duration_ms": 37.48,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_05_concurrency_and_consistency.py::test_con_001_concurrent_flash_sale_prevents_overselling",
+      "module": "tests/test_05_concurrency_and_consistency.py",
+      "name": "test_con_001_concurrent_flash_sale_prevents_overselling",
+      "description": "TC-CON-001: 10 线程并发抢购库存为 1 的限量商品，仅 1 笔成功，库存归零且无超卖。",
+      "markers": [
+        "concurrency"
+      ],
+      "outcome": "passed",
+      "duration_ms": 290.91,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_05_concurrency_and_consistency.py::test_con_002_concurrent_multi_buyer_partial_stock_exact_accounting",
+      "module": "tests/test_05_concurrency_and_consistency.py",
+      "name": "test_con_002_concurrent_multi_buyer_partial_stock_exact_accounting",
+      "description": "TC-CON-002: 8 个线程并发各购买 2 件（总库存 10 件），最多 5 笔成功且最终库存为 0。",
+      "markers": [
+        "concurrency"
+      ],
+      "outcome": "passed",
+      "duration_ms": 211.5,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_05_concurrency_and_consistency.py::test_con_003_sql_check_01_order_total_matches_items",
+      "module": "tests/test_05_concurrency_and_consistency.py",
+      "name": "test_con_003_sql_check_01_order_total_matches_items",
+      "description": "TC-CON-003: 执行 SQL CHECK-01 验证订单主表总金额与明细汇总一致。",
+      "markers": [
+        "consistency"
+      ],
+      "outcome": "passed",
+      "duration_ms": 32.07,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_05_concurrency_and_consistency.py::test_con_004_sql_check_02_no_negative_stock",
+      "module": "tests/test_05_concurrency_and_consistency.py",
+      "name": "test_con_004_sql_check_02_no_negative_stock",
+      "description": "TC-CON-004: 执行 SQL CHECK-02 验证全库无任何负库存记录。",
+      "markers": [
+        "consistency"
+      ],
+      "outcome": "passed",
+      "duration_ms": 32.57,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_05_concurrency_and_consistency.py::test_con_005_sql_check_03_stock_matches_inventory_logs_sum",
+      "module": "tests/test_05_concurrency_and_consistency.py",
+      "name": "test_con_005_sql_check_03_stock_matches_inventory_logs_sum",
+      "description": "TC-CON-005: 经下单、取消、退款与管理员补货组合操作后，SQL CHECK-03 库存与流水汇总完全一致。",
+      "markers": [
+        "consistency"
+      ],
+      "outcome": "passed",
+      "duration_ms": 129.24,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_05_concurrency_and_consistency.py::test_con_006_sql_check_04_payment_records_consistent",
+      "module": "tests/test_05_concurrency_and_consistency.py",
+      "name": "test_con_006_sql_check_04_payment_records_consistent",
+      "description": "TC-CON-006: 执行 SQL CHECK-04 验证已支付和已退款订单的支付流水金额与状态一致。",
+      "markers": [
+        "consistency"
+      ],
+      "outcome": "passed",
+      "duration_ms": 90.23,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_05_concurrency_and_consistency.py::test_con_007_sql_check_05_no_duplicate_idempotency_orders",
+      "module": "tests/test_05_concurrency_and_consistency.py",
+      "name": "test_con_007_sql_check_05_no_duplicate_idempotency_orders",
+      "description": "TC-CON-007: 执行 SQL CHECK-05 验证无同用户同幂等键重复订单。",
+      "markers": [
+        "consistency"
+      ],
+      "outcome": "passed",
+      "duration_ms": 51.58,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_05_concurrency_and_consistency.py::test_con_008_full_6_sql_checks_pass_after_mixed_workload",
+      "module": "tests/test_05_concurrency_and_consistency.py",
+      "name": "test_con_008_full_6_sql_checks_pass_after_mixed_workload",
+      "description": "TC-CON-008: 混合业务场景结束后执行全部 6 项 SQL 一致性校验均返回 0 异常行。",
+      "markers": [
+        "consistency"
+      ],
+      "outcome": "passed",
+      "duration_ms": 90.1,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_06_bug_regression.py::test_bug_001_regression_cross_user_order_access_blocked",
+      "module": "tests/test_06_bug_regression.py",
+      "name": "test_bug_001_regression_cross_user_order_access_blocked",
+      "description": "TC-BUG-001: 回归验证非订单本人访问 GET /api/orders/{id} 返回 403（BUG_MODE=BUG-001 可复现）。",
+      "markers": [
+        "bug_regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 23.83,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_06_bug_regression.py::test_bug_002_regression_cancel_order_restores_stock_and_sql_check",
+      "module": "tests/test_06_bug_regression.py",
+      "name": "test_bug_002_regression_cancel_order_restores_stock_and_sql_check",
+      "description": "TC-BUG-002: 回归验证取消订单后库存与流水均恢复一致（BUG_MODE=BUG-002 可复现）。",
+      "markers": [
+        "bug_regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 60.25,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_06_bug_regression.py::test_bug_003_regression_zero_and_negative_quantity_rejected",
+      "module": "tests/test_06_bug_regression.py",
+      "name": "test_bug_003_regression_zero_and_negative_quantity_rejected",
+      "description": "TC-BUG-003: 回归验证加购与下单数量 <= 0 返回 400（BUG_MODE=BUG-003 可复现）。",
+      "markers": [
+        "bug_regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 30.13,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_06_bug_regression.py::test_bug_004_regression_concurrent_last_item_no_oversell",
+      "module": "tests/test_06_bug_regression.py",
+      "name": "test_bug_004_regression_concurrent_last_item_no_oversell",
+      "description": "TC-BUG-004: 回归验证并发抢购最后 1 件库存不会产生超卖订单（BUG_MODE=BUG-004 可复现）。",
+      "markers": [
+        "bug_regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 179.55,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_06_bug_regression.py::test_bug_005_regression_cancelled_order_cannot_be_paid",
+      "module": "tests/test_06_bug_regression.py",
+      "name": "test_bug_005_regression_cancelled_order_cannot_be_paid",
+      "description": "TC-BUG-005: 回归验证已取消订单再发起支付被拒绝返回 409（BUG_MODE=BUG-005 可复现）。",
+      "markers": [
+        "bug_regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 45.21,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_06_bug_regression.py::test_bug_006_regression_idempotency_key_blocks_duplicate_orders",
+      "module": "tests/test_06_bug_regression.py",
+      "name": "test_bug_006_regression_idempotency_key_blocks_duplicate_orders",
+      "description": "TC-BUG-006: 回归验证相同 Idempotency-Key 重复下单仅创建 1 笔订单（BUG_MODE=BUG-006 可复现）。",
+      "markers": [
+        "bug_regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 37.75,
+      "longrepr": ""
+    }
+  ]
+}

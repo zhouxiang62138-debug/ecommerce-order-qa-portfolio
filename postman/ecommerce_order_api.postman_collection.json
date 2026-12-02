@@ -1,0 +1,503 @@
+{
+  "info": {
+    "name": "电商订单与库存管理系统 API 测试集合",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "覆盖健康检查、注册登录、商品查询与管理、购物车边界校验、下单支付取消退款闭环、越权访问与幂等性校验共 22 个接口请求。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00_环境重置与健康检查",
+      "item": [
+        {
+          "name": "01_健康检查 GET /api/health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('状态码为 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('服务状态正常', function () { pm.expect(pm.response.json().status).to.eql('ok'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/health"
+          }
+        },
+        {
+          "name": "02_重置测试数据 POST /api/test/reset",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('状态码为 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('重置成功', function () { pm.expect(pm.response.json().status).to.eql('reset_ok'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/test/reset"
+          }
+        }
+      ]
+    },
+    {
+      "name": "01_用户认证与鉴权",
+      "item": [
+        {
+          "name": "03_买家alice登录",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('登录成功 200', function () { pm.response.to.have.status(200); });",
+                  "var data = pm.response.json();",
+                  "pm.expect(data.access_token).to.be.a('string');",
+                  "pm.environment.set('alice_token', data.access_token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\":\"alice\",\"password\":\"Alice@123\"}" },
+            "url": "{{base_url}}/api/auth/login"
+          }
+        },
+        {
+          "name": "04_买家bob登录",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('登录成功 200', function () { pm.response.to.have.status(200); });",
+                  "pm.environment.set('bob_token', pm.response.json().access_token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\":\"bob\",\"password\":\"Bob@123\"}" },
+            "url": "{{base_url}}/api/auth/login"
+          }
+        },
+        {
+          "name": "05_管理员admin登录",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('管理员登录成功 200', function () { pm.response.to.have.status(200); });",
+                  "pm.environment.set('admin_token', pm.response.json().access_token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\":\"admin\",\"password\":\"Admin@123\"}" },
+            "url": "{{base_url}}/api/auth/login"
+          }
+        },
+        {
+          "name": "06_注册新买家用户",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('注册返回 201', function () { pm.response.to.have.status(201); });",
+                  "pm.test('默认角色为 buyer', function () { pm.expect(pm.response.json().role).to.eql('buyer'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\":\"qa_user_01\",\"password\":\"QaPass@123\"}" },
+            "url": "{{base_url}}/api/auth/register"
+          }
+        },
+        {
+          "name": "07_获取当前用户信息 GET /api/auth/me",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('返回 200 且用户名为 alice', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().username).to.eql('alice'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{alice_token}}" }],
+            "url": "{{base_url}}/api/auth/me"
+          }
+        },
+        {
+          "name": "08_未携带Token访问个人信息应返回401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('未认证拦截 401', function () { pm.response.to.have.status(401); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02_商品查询与库存管理",
+      "item": [
+        {
+          "name": "09_查询在售商品列表",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('返回 200 且包含商品列表', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().items.length).to.be.above(0); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/products?status=ON_SALE"
+          }
+        },
+        {
+          "name": "10_查询单件商品详情",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('返回 200', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().sku).to.eql('SKU-1001'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/products/1"
+          }
+        },
+        {
+          "name": "11_普通买家调库存应返回403",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('非管理员越权拦截 403', function () { pm.response.to.have.status(403); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{alice_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"delta\":10,\"note\":\"越权测试\"}" },
+            "url": "{{base_url}}/api/admin/products/1/stock"
+          }
+        },
+        {
+          "name": "12_管理员补货成功",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('补货成功 200 且库存为 55', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().stock).to.eql(55); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"delta\":5,\"note\":\"Postman补货\"}" },
+            "url": "{{base_url}}/api/admin/products/1/stock"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03_购物车与边界校验",
+      "item": [
+        {
+          "name": "13_正常加购商品",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('加购返回 201 且金额正确', function () { pm.response.to.have.status(201); pm.expect(pm.response.json().total_cents).to.eql(59800); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{alice_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"product_id\":1,\"quantity\":2}" },
+            "url": "{{base_url}}/api/cart/items"
+          }
+        },
+        {
+          "name": "14_异常_加购数量为0应返回400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('数量<=0拦截 400', function () { pm.response.to.have.status(400); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{alice_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"product_id\":1,\"quantity\":0}" },
+            "url": "{{base_url}}/api/cart/items"
+          }
+        },
+        {
+          "name": "15_异常_加购已下架商品应返回400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('下架商品拦截 400', function () { pm.response.to.have.status(400); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{alice_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"product_id\":4,\"quantity\":1}" },
+            "url": "{{base_url}}/api/cart/items"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04_订单全生命周期与越权幂等",
+      "item": [
+        {
+          "name": "16_从购物车下单（带幂等键）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('下单成功 201', function () { pm.response.to.have.status(201); });",
+                  "var d = pm.response.json();",
+                  "pm.expect(d.status).to.eql('PENDING');",
+                  "pm.environment.set('order_id', d.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{alice_token}}" },
+              { "key": "Idempotency-Key", "value": "{{idem_key}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{base_url}}/api/orders"
+          }
+        },
+        {
+          "name": "17_重复幂等键下单应返回原订单不重复扣库存",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var d = pm.response.json();",
+                  "pm.test('返回同一订单ID且标记幂等重放', function () { pm.expect(String(d.id)).to.eql(String(pm.environment.get('order_id'))); pm.expect(d.idempotent_replayed).to.eql(true); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{alice_token}}" },
+              { "key": "Idempotency-Key", "value": "{{idem_key}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{base_url}}/api/orders"
+          }
+        },
+        {
+          "name": "18_越权_bob查看alice订单应返回403",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('越权查询被拦截 403', function () { pm.response.to.have.status(403); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{bob_token}}" }],
+            "url": "{{base_url}}/api/orders/{{order_id}}"
+          }
+        },
+        {
+          "name": "19_支付订单",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('支付成功状态变更为 PAID', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('PAID'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{alice_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"amount_cents\":59800,\"channel\":\"MOCK_PAY\"}" },
+            "url": "{{base_url}}/api/orders/{{order_id}}/pay"
+          }
+        },
+        {
+          "name": "20_退款订单并验证回滚状态",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('退款成功状态变更为 REFUNDED', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('REFUNDED'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{alice_token}}" }],
+            "url": "{{base_url}}/api/orders/{{order_id}}/refund"
+          }
+        },
+        {
+          "name": "21_直下单用于取消测试",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('创建待取消订单成功', function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set('cancel_order_id', pm.response.json().id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{alice_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"items\":[{\"product_id\":2,\"quantity\":1}]}" },
+            "url": "{{base_url}}/api/orders"
+          }
+        },
+        {
+          "name": "22_取消待支付订单并回滚库存",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('取消成功状态变更为 CANCELLED', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('CANCELLED'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{alice_token}}" }],
+            "url": "{{base_url}}/api/orders/{{cancel_order_id}}/cancel"
+          }
+        }
+      ]
+    }
+  ]
+}

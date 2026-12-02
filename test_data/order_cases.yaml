@@ -1,0 +1,35 @@
+create_order_invalid:
+  - case_id: "TC-ORD-004"
+    title: "下单空商品列表"
+    items: []
+    expected_status: 400
+  - case_id: "TC-ORD-005"
+    title: "下单数量为 0"
+    items:
+      - product_id: 1
+        quantity: 0
+    expected_status: 400
+  - case_id: "TC-ORD-006"
+    title: "下单数量为负数"
+    items:
+      - product_id: 1
+        quantity: -2
+    expected_status: 400
+  - case_id: "TC-ORD-007"
+    title: "下单已下架商品"
+    items:
+      - product_id: 4
+        quantity: 1
+    expected_status: 400
+  - case_id: "TC-ORD-008"
+    title: "下单库存不足商品"
+    items:
+      - product_id: 3
+        quantity: 2
+    expected_status: 409
+  - case_id: "TC-ORD-009"
+    title: "下单不存在的商品"
+    items:
+      - product_id: 9999
+        quantity: 1
+    expected_status: 404

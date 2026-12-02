@@ -1,0 +1,33 @@
+register_invalid:
+  - case_id: "TC-AUTH-002"
+    title: "用户名过短（2字符）"
+    username: "ab"
+    password: "Password@123"
+    expected_status: 400
+  - case_id: "TC-AUTH-003"
+    title: "用户名过长（33字符）"
+    username: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    password: "Password@123"
+    expected_status: 400
+  - case_id: "TC-AUTH-004"
+    title: "密码少于6位"
+    username: "valid_user_1"
+    password: "12345"
+    expected_status: 400
+  - case_id: "TC-AUTH-005"
+    title: "重复注册已存在用户名"
+    username: "alice"
+    password: "Password@123"
+    expected_status: 409
+
+login_invalid:
+  - case_id: "TC-AUTH-007"
+    title: "密码错误登录失败"
+    username: "alice"
+    password: "WrongPassword"
+    expected_status: 401
+  - case_id: "TC-AUTH-008"
+    title: "不存在的用户名登录失败"
+    username: "not_exists_user"
+    password: "Alice@123"
+    expected_status: 401

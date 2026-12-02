@@ -1,0 +1,26 @@
+add_cart_invalid:
+  - case_id: "TC-CART-003"
+    title: "加购数量为 0"
+    product_id: 1
+    quantity: 0
+    expected_status: 400
+  - case_id: "TC-CART-004"
+    title: "加购数量为负数 -1"
+    product_id: 1
+    quantity: -1
+    expected_status: 400
+  - case_id: "TC-CART-005"
+    title: "加购不存在的商品"
+    product_id: 9999
+    quantity: 1
+    expected_status: 404
+  - case_id: "TC-CART-006"
+    title: "加购已下架商品"
+    product_id: 4
+    quantity: 1
+    expected_status: 400
+  - case_id: "TC-CART-007"
+    title: "加购数量超过可用库存"
+    product_id: 2
+    quantity: 11
+    expected_status: 400
