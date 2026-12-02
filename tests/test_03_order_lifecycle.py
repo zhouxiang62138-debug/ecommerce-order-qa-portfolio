@@ -176,3 +176,46 @@ def test_ord_018_order_rollback_atomicity_when_second_item_insufficient(alice_cl
     assert alice_client.get_product(1).json()["stock"] == 50
     assert alice_client.get_product(3).json()["stock"] == 1
     assert alice_client.list_orders().json()["total"] == 0
+
+
+@pytest.mark.regression
+def test_ord_019_admin_create_off_sale_product_cannot_be_ordered(
+    admin_client: ApiClient, alice_client: ApiClient
+) -> None:
+    """TC-ORD-019: 管理员新增下架商品后，买家直接下单返回 400 且库存不变。"""
+    # 1. 准备：管理员创建一个下架商品（价格 199.00 元 = 19900 分，库存 10）
+    create_resp = admin_client.create_product(
+        sku="SKU-OFF-01",
+        name="下架测试商品",
+        price_cents=19900,
+        stock=10,
+        status="OFF_SALE",
+    )
+    assert create_resp.status_code == 201
+    product_id = create_resp.json()["id"]
+
+    # 2. 执行：买家尝试直接下单购买 1 件
+    order_resp = alice_client.create_order(
+        items=[{"product_id": product_id, "quantity": 1}]
+    )
+
+    # 3. 断言：被拦截返回 400，且库存仍为 10
+    assert order_resp.status_code == 400
+    assert alice_client.get_product(product_id).json()["stock"] == 10
+
+@pytest.mark.regression
+def test_ord_020_double_cancel_restores_stock_only_once(alice_client: ApiClient) -> None:
+    """TC-ORD-020: 连续两次取消订单，第二次返回 409 且库存只回滚一次。"""
+    # 1. 准备：下单购买 3 件商品 1（初始库存 50 -> 扣减后 47）
+    order = alice_client.create_order(items=[{"product_id": 1, "quantity": 3}]).json()
+    assert alice_client.get_product(1).json()["stock"] == 47
+
+    # 2. 第一次取消：成功并回滚库存到 50
+    first_cancel = alice_client.cancel_order(order["id"])
+    assert first_cancel.status_code == 200
+    assert alice_client.get_product(1).json()["stock"] == 50
+
+    # 3. 第二次取消：被拦截返回 409，库存保持 50 不会变成 53
+    second_cancel = alice_client.cancel_order(order["id"])
+    assert second_cancel.status_code == 409
+    assert alice_client.get_product(1).json()["stock"] == 50

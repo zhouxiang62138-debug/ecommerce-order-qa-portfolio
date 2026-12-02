@@ -1,13 +1,13 @@
 {
   "project": "电商订单与库存管理系统自动化测试",
-  "generated_at": "2026-12-02 07:49:59 UTC",
+  "generated_at": "2026-12-02 08:32:39 UTC",
   "bug_mode": "NONE",
-  "total": 70,
-  "passed": 70,
+  "total": 72,
+  "passed": 72,
   "failed": 0,
   "skipped": 0,
   "pass_rate": 100.0,
-  "duration_sec": 18.48,
+  "duration_sec": 20.88,
   "cases": [
     {
       "nodeid": "tests/test_01_auth.py::test_auth_001_register_new_buyer_success",
@@ -18,7 +18,7 @@
         "smoke"
       ],
       "outcome": "passed",
-      "duration_ms": 55.63,
+      "duration_ms": 67.47,
       "longrepr": ""
     },
     {
@@ -30,7 +30,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 15.43,
+      "duration_ms": 3.25,
       "longrepr": ""
     },
     {
@@ -42,7 +42,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 22.33,
+      "duration_ms": 5.51,
       "longrepr": ""
     },
     {
@@ -54,7 +54,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 4.09,
+      "duration_ms": 3.45,
       "longrepr": ""
     },
     {
@@ -66,7 +66,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 52.1,
+      "duration_ms": 75.77,
       "longrepr": ""
     },
     {
@@ -78,7 +78,7 @@
         "smoke"
       ],
       "outcome": "passed",
-      "duration_ms": 58.04,
+      "duration_ms": 58.63,
       "longrepr": ""
     },
     {
@@ -90,7 +90,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 52.33,
+      "duration_ms": 48.04,
       "longrepr": ""
     },
     {
@@ -102,7 +102,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 9.17,
+      "duration_ms": 9.29,
       "longrepr": ""
     },
     {
@@ -114,7 +114,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 3.36,
+      "duration_ms": 5.52,
       "longrepr": ""
     },
     {
@@ -126,7 +126,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 3.68,
+      "duration_ms": 5.56,
       "longrepr": ""
     },
     {
@@ -138,7 +138,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 106.71,
+      "duration_ms": 115.99,
       "longrepr": ""
     },
     {
@@ -150,7 +150,7 @@
         "smoke"
       ],
       "outcome": "passed",
-      "duration_ms": 3.22,
+      "duration_ms": 2.78,
       "longrepr": ""
     },
     {
@@ -162,7 +162,7 @@
         "smoke"
       ],
       "outcome": "passed",
-      "duration_ms": 11.22,
+      "duration_ms": 9.06,
       "longrepr": ""
     },
     {
@@ -174,7 +174,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 39.93,
+      "duration_ms": 14.45,
       "longrepr": ""
     },
     {
@@ -186,7 +186,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 33.14,
+      "duration_ms": 16.44,
       "longrepr": ""
     },
     {
@@ -198,7 +198,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 15.7,
+      "duration_ms": 14.16,
       "longrepr": ""
     },
     {
@@ -210,7 +210,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 25.74,
+      "duration_ms": 23.43,
       "longrepr": ""
     },
     {
@@ -222,7 +222,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 26.33,
+      "duration_ms": 23.2,
       "longrepr": ""
     },
     {
@@ -234,7 +234,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 15.58,
+      "duration_ms": 19.72,
       "longrepr": ""
     },
     {
@@ -246,7 +246,7 @@
         "smoke"
       ],
       "outcome": "passed",
-      "duration_ms": 28.12,
+      "duration_ms": 31.56,
       "longrepr": ""
     },
     {
@@ -258,7 +258,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 24.11,
+      "duration_ms": 31.36,
       "longrepr": ""
     },
     {
@@ -270,7 +270,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 6.56,
+      "duration_ms": 8.87,
       "longrepr": ""
     },
     {
@@ -282,7 +282,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 6.55,
+      "duration_ms": 8.64,
       "longrepr": ""
     },
     {
@@ -294,7 +294,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 9.57,
+      "duration_ms": 10.85,
       "longrepr": ""
     },
     {
@@ -306,7 +306,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 9.43,
+      "duration_ms": 9.56,
       "longrepr": ""
     },
     {
@@ -318,7 +318,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 9.35,
+      "duration_ms": 12.79,
       "longrepr": ""
     },
     {
@@ -330,7 +330,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 41.37,
+      "duration_ms": 42.41,
       "longrepr": ""
     },
     {
@@ -342,7 +342,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 29.77,
+      "duration_ms": 28.35,
       "longrepr": ""
     },
     {
@@ -354,7 +354,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 9.32,
+      "duration_ms": 9.34,
       "longrepr": ""
     },
     {
@@ -366,7 +366,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 24.41,
+      "duration_ms": 27.82,
       "longrepr": ""
     },
     {
@@ -378,7 +378,7 @@
         "smoke"
       ],
       "outcome": "passed",
-      "duration_ms": 69.44,
+      "duration_ms": 116.36,
       "longrepr": ""
     },
     {
@@ -390,7 +390,7 @@
         "smoke"
       ],
       "outcome": "passed",
-      "duration_ms": 58.35,
+      "duration_ms": 72.67,
       "longrepr": ""
     },
     {
@@ -402,7 +402,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 27.03,
+      "duration_ms": 27.79,
       "longrepr": ""
     },
     {
@@ -414,7 +414,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 9.99,
+      "duration_ms": 12.86,
       "longrepr": ""
     },
     {
@@ -426,7 +426,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 9.9,
+      "duration_ms": 11.33,
       "longrepr": ""
     },
     {
@@ -438,7 +438,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 9.47,
+      "duration_ms": 11.48,
       "longrepr": ""
     },
     {
@@ -450,7 +450,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 9.71,
+      "duration_ms": 10.27,
       "longrepr": ""
     },
     {
@@ -462,7 +462,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 10.64,
+      "duration_ms": 12.14,
       "longrepr": ""
     },
     {
@@ -474,7 +474,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 9.97,
+      "duration_ms": 14.38,
       "longrepr": ""
     },
     {
@@ -486,7 +486,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 10.17,
+      "duration_ms": 15.17,
       "longrepr": ""
     },
     {
@@ -498,7 +498,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 47.21,
+      "duration_ms": 47.81,
       "longrepr": ""
     },
     {
@@ -510,7 +510,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 43.25,
+      "duration_ms": 44.7,
       "longrepr": ""
     },
     {
@@ -522,7 +522,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 39.7,
+      "duration_ms": 42.91,
       "longrepr": ""
     },
     {
@@ -534,7 +534,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 79.14,
+      "duration_ms": 84.08,
       "longrepr": ""
     },
     {
@@ -546,7 +546,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 99.39,
+      "duration_ms": 102.34,
       "longrepr": ""
     },
     {
@@ -558,7 +558,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 62.21,
+      "duration_ms": 81.52,
       "longrepr": ""
     },
     {
@@ -570,7 +570,7 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 9.8,
+      "duration_ms": 12.16,
       "longrepr": ""
     },
     {
@@ -582,7 +582,31 @@
         "regression"
       ],
       "outcome": "passed",
-      "duration_ms": 29.83,
+      "duration_ms": 33.31,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_019_admin_create_off_sale_product_cannot_be_ordered",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_019_admin_create_off_sale_product_cannot_be_ordered",
+      "description": "TC-ORD-019: 管理员新增下架商品后，买家直接下单返回 400 且库存不变。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 41.27,
+      "longrepr": ""
+    },
+    {
+      "nodeid": "tests/test_03_order_lifecycle.py::test_ord_020_double_cancel_restores_stock_only_once",
+      "module": "tests/test_03_order_lifecycle.py",
+      "name": "test_ord_020_double_cancel_restores_stock_only_once",
+      "description": "TC-ORD-020: 连续两次取消订单，第二次返回 409 且库存只回滚一次。",
+      "markers": [
+        "regression"
+      ],
+      "outcome": "passed",
+      "duration_ms": 67.98,
       "longrepr": ""
     },
     {
@@ -594,7 +618,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 24.49,
+      "duration_ms": 29.0,
       "longrepr": ""
     },
     {
@@ -606,7 +630,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 34.57,
+      "duration_ms": 34.82,
       "longrepr": ""
     },
     {
@@ -618,7 +642,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 32.12,
+      "duration_ms": 35.5,
       "longrepr": ""
     },
     {
@@ -630,7 +654,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 47.76,
+      "duration_ms": 48.52,
       "longrepr": ""
     },
     {
@@ -642,7 +666,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 24.54,
+      "duration_ms": 25.39,
       "longrepr": ""
     },
     {
@@ -654,7 +678,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 6.56,
+      "duration_ms": 7.38,
       "longrepr": ""
     },
     {
@@ -666,7 +690,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 39.57,
+      "duration_ms": 40.9,
       "longrepr": ""
     },
     {
@@ -678,7 +702,7 @@
         "security"
       ],
       "outcome": "passed",
-      "duration_ms": 37.48,
+      "duration_ms": 35.22,
       "longrepr": ""
     },
     {
@@ -690,7 +714,7 @@
         "concurrency"
       ],
       "outcome": "passed",
-      "duration_ms": 290.91,
+      "duration_ms": 266.09,
       "longrepr": ""
     },
     {
@@ -702,7 +726,7 @@
         "concurrency"
       ],
       "outcome": "passed",
-      "duration_ms": 211.5,
+      "duration_ms": 226.39,
       "longrepr": ""
     },
     {
@@ -714,7 +738,7 @@
         "consistency"
       ],
       "outcome": "passed",
-      "duration_ms": 32.07,
+      "duration_ms": 34.7,
       "longrepr": ""
     },
     {
@@ -726,7 +750,7 @@
         "consistency"
       ],
       "outcome": "passed",
-      "duration_ms": 32.57,
+      "duration_ms": 35.15,
       "longrepr": ""
     },
     {
@@ -738,7 +762,7 @@
         "consistency"
       ],
       "outcome": "passed",
-      "duration_ms": 129.24,
+      "duration_ms": 132.79,
       "longrepr": ""
     },
     {
@@ -750,7 +774,7 @@
         "consistency"
       ],
       "outcome": "passed",
-      "duration_ms": 90.23,
+      "duration_ms": 87.54,
       "longrepr": ""
     },
     {
@@ -762,7 +786,7 @@
         "consistency"
       ],
       "outcome": "passed",
-      "duration_ms": 51.58,
+      "duration_ms": 51.62,
       "longrepr": ""
     },
     {
@@ -774,7 +798,7 @@
         "consistency"
       ],
       "outcome": "passed",
-      "duration_ms": 90.1,
+      "duration_ms": 88.98,
       "longrepr": ""
     },
     {
@@ -786,7 +810,7 @@
         "bug_regression"
       ],
       "outcome": "passed",
-      "duration_ms": 23.83,
+      "duration_ms": 24.25,
       "longrepr": ""
     },
     {
@@ -798,7 +822,7 @@
         "bug_regression"
       ],
       "outcome": "passed",
-      "duration_ms": 60.25,
+      "duration_ms": 60.6,
       "longrepr": ""
     },
     {
@@ -810,7 +834,7 @@
         "bug_regression"
       ],
       "outcome": "passed",
-      "duration_ms": 30.13,
+      "duration_ms": 30.56,
       "longrepr": ""
     },
     {
@@ -822,7 +846,7 @@
         "bug_regression"
       ],
       "outcome": "passed",
-      "duration_ms": 179.55,
+      "duration_ms": 198.63,
       "longrepr": ""
     },
     {
@@ -834,7 +858,7 @@
         "bug_regression"
       ],
       "outcome": "passed",
-      "duration_ms": 45.21,
+      "duration_ms": 52.23,
       "longrepr": ""
     },
     {
@@ -846,7 +870,7 @@
         "bug_regression"
       ],
       "outcome": "passed",
-      "duration_ms": 37.75,
+      "duration_ms": 41.83,
       "longrepr": ""
     }
   ]
