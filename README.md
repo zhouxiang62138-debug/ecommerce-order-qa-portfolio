@@ -1,8 +1,14 @@
 # 电商订单与库存管理系统 · 全流程软件测试作品集
 
+## 如何解释项目结果
+
+设计 70 条结构化用例，补充下架商品下单、重复取消两条回归，合计 72 条自动化测试。Postman 集合有 22 个请求、25 个 pm.test 测试块。在 SQLite 上执行 6 组 SQL 对账，复测 6 类预置故障。
+
+演示时说明 BUG_MODE 用于复现预置异常。MySQL 连接层执行情况待核，当前按 SQLite 报告说明。
+
 [![Ecommerce Order QA CI](https://github.com/zhouxiang62138-debug/ecommerce-order-qa-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/zhouxiang62138-debug/ecommerce-order-qa-portfolio/actions/workflows/ci.yml)
 
-本项目是一套本地可一键启动运行的**软件测试工程作品集**，围绕电商核心链路「用户鉴权 → 商品与库存 → 购物车 → 下单 → 支付 / 取消 / 退款 → 数据库一致性对账」构建完整测试体系，涵盖测试计划、70 条结构化测试用例（手工与自动化一一映射）、Postman 接口集合、Python (`pytest` + `requests` + `PyYAML`) 数据驱动自动化测试、多线程并发防超卖验证、6 项 SQL 账实对账、6 份标准缺陷报告及 GitHub Actions 持续集成。
+本项目是一套本地可一键启动运行的**软件测试工程作品集**，围绕电商核心链路「用户鉴权 → 商品与库存 → 购物车 → 下单 → 支付 / 取消 / 退款 → 数据库一致性对账」构建完整测试体系，涵盖测试计划、70 条结构化测试用例（另有两条自动化边界回归）、Postman 接口集合、Python (`pytest` + `requests` + `PyYAML`) 数据驱动自动化测试、多线程并发防超卖验证、6 项 SQL 账实对账、6 份标准缺陷报告及 GitHub Actions 持续集成。
 
 ---
 
@@ -17,7 +23,7 @@ ecommerce-order-qa-portfolio/
 │   ├── 02_test_cases.md                  # 测试用例 Markdown 版
 │   └── 03_bug_reports.md                 # 6 份标准缺陷报告（含复现命令、SQL 证据与回归用例）
 ├── postman/
-│   ├── ecommerce_order_api.postman_collection.json   # 22 个接口请求 + pm.test 断言脚本
+│   ├── ecommerce_order_api.postman_collection.json   # 22 个接口请求 + 25 个 pm.test 测试块
 │   └── local.postman_environment.json                # 本地环境变量配置
 ├── reports/
 │   ├── test_report.html                  # 自动化测试中文可视化报告（pytest 运行后自动生成）
@@ -39,7 +45,7 @@ ecommerce-order-qa-portfolio/
 │   ├── db_helper.py                      # SQLite 查询与 SQL 对账执行器
 │   ├── test_01_auth.py                   # 认证与鉴权测试（12 条）
 │   ├── test_02_products_and_cart.py      # 商品与购物车边界测试（18 条）
-│   ├── test_03_order_lifecycle.py        # 订单全生命周期与状态机测试（18 条）
+│   ├── test_03_order_lifecycle.py        # 订单全生命周期与状态机测试（20 条）
 │   ├── test_04_security_and_idempotency.py # 越权访问控制与幂等性测试（8 条）
 │   ├── test_05_concurrency_and_consistency.py # 多线程并发防超卖与 6 项 SQL 对账（8 条）
 │   └── test_06_bug_regression.py         # 6 项归档缺陷定向回归测试（6 条）
@@ -94,7 +100,7 @@ ENABLE_TEST_HOOKS=1 uvicorn sut.app:app --host 127.0.0.1 --port 8000 --reload
 
 ## 缺陷复现演示（`BUG_MODE`）
 
-被测系统内置 6 个典型业务缺陷复现开关（默认全部关闭，全量测试 70/70 通过）。指定环境变量 `BUG_MODE` 即可单独复现对应缺陷并观察回归用例报错：
+被测系统内置 6 个典型业务缺陷复现开关（默认全部关闭，全量测试 72/72 通过）。指定环境变量 `BUG_MODE` 即可单独复现对应缺陷并观察回归用例报错：
 
 | 缺陷编号 | 缺陷描述 | 复现命令（Linux/macOS） | 对应回归用例 |
 | --- | --- | --- | --- |
